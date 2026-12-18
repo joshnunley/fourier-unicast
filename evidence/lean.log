@@ -1,0 +1,382 @@
+lean/Abelian.lean: OK
+lean/Balls.lean: OK
+lean/Capacity.lean: OK
+lean/Circuit.lean: OK
+lean/Clear.lean: OK
+lean/Cluster.lean: OK
+lean/Comparison.lean: OK
+lean/Coordinates.lean: OK
+lean/Cubic.lean: OK
+lean/Cycles.lean: OK
+lean/Delivery.lean: OK
+lean/Digits.lean: OK
+lean/Enlarge.lean: OK
+lean/Exchange.lean: OK
+lean/Exponent.lean: OK
+lean/Fourier.lean: OK
+lean/Groups.lean: OK
+lean/Growth.lean: OK
+lean/Integral.lean: OK
+lean/Layer.lean: OK
+lean/Links.lean: OK
+lean/Machine.lean: OK
+lean/Main.lean: OK
+lean/Overlay.lean: OK
+lean/Partners.lean: OK
+lean/Placement.lean: OK
+lean/Programs.lean: OK
+lean/Protocol.lean: OK
+lean/Radices.lean: OK
+lean/Rate.lean: OK
+lean/Recipe.lean: OK
+lean/Reduction.lean: OK
+lean/Regular.lean: OK
+lean/Routing.lean: OK
+lean/Scaled.lean: OK
+lean/Schedule.lean: OK
+lean/Separate.lean: OK
+lean/Sessions.lean: OK
+lean/Simulation.lean: OK
+lean/Sizing.lean: OK
+lean/Stages.lean: OK
+lean/Transform.lean: OK
+lean/Universal.lean: OK
+lean/check.sh: OK
+lean-toolchain: OK
+lakefile.toml: OK
+lake-manifest.json: OK
+scripts/compatibility.patch: OK
+scripts/upstream.py: OK
+scripts/upstream.sha256: OK
+scripts/verify.sh: OK
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Checking lean/Cycles.lean
+'ShiftNet.rotate_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.roundTrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.round_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Rings' depends on axioms: [Quot.sound]
+'ShiftNet.rings' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Protocol.lean
+'ShiftNet.Network' does not depend on any axioms
+'ShiftNet.Knows' depends on axioms: [Quot.sound]
+'ShiftNet.AllPairs' depends on axioms: [Quot.sound]
+'ShiftNet.Knows.zero' depends on axioms: [Quot.sound]
+'ShiftNet.Knows.spread' depends on axioms: [Quot.sound]
+
+Checking lean/Machine.lean
+'ShiftNet.node' does not depend on any axioms
+'ShiftNet.groupOf' does not depend on any axioms
+'ShiftNet.localOf' does not depend on any axioms
+'ShiftNet.Ready' does not depend on any axioms
+'ShiftNet.Machine' does not depend on any axioms
+'ShiftNet.Machine.fan' does not depend on any axioms
+'ShiftNet.Machine.swapSides' depends on axioms: [propext]
+'ShiftNet.Machine.net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Machine.vector' does not depend on any axioms
+'ShiftNet.Machine.cellSignal' does not depend on any axioms
+'ShiftNet.Machine.messages' does not depend on any axioms
+
+Checking lean/Delivery.lean
+'ShiftNet.Machine.gather' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Machine.deliver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Machine.compute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Machine.all_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Circuit.lean
+'ShiftNet.Built' does not depend on any axioms
+'ShiftNet.Circuit' does not depend on any axioms
+'ShiftNet.Circuit.run' does not depend on any axioms
+'ShiftNet.Circuit.relocate' does not depend on any axioms
+'ShiftNet.Ready.scale' does not depend on any axioms
+
+Checking lean/Stages.lean
+'ShiftNet.Stages' does not depend on any axioms
+'ShiftNet.firstPos' does not depend on any axioms
+'ShiftNet.secondPos' does not depend on any axioms
+'ShiftNet.Stages.feed' does not depend on any axioms
+'ShiftNet.Stages.wires' does not depend on any axioms
+'ShiftNet.Stages.data' does not depend on any axioms
+'ShiftNet.Stages.fst_data' does not depend on any axioms
+'ShiftNet.Stages.snd_data' does not depend on any axioms
+'ShiftNet.Stages.valid' depends on axioms: [propext]
+
+Checking lean/Placement.lean
+'ShiftNet.locate' does not depend on any axioms
+'ShiftNet.locate_inj' depends on axioms: [propext]
+'ShiftNet.Stages.placedWires' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Stages.placed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Stages.placed_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Stages.wire_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Stages.placed_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Stages.machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Transform.lean
+'ShiftNet.Transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Transform.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Transform.stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Links.lean
+'ShiftNet.Network.adjacent' depends on axioms: [Quot.sound]
+'ShiftNet.Network.neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Network.mem_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Network.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Network.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Network.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Balls.lean
+'ShiftNet.Network.ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Network.grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Network.stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Network.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Network.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Network.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Network.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Network.at_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Network.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Routing.lean
+'ShiftNet.Network.Routing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Network.Routing.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Network.Routing.per_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Network.Routing.per_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Capacity.lean
+'ShiftNet.Network.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Network.reorder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Network.route_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Comparison.lean
+'ShiftNet.Comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Machine.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.physical_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Stages.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Transform.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Coordinates.lean
+'ShiftNet.Coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Scaled' depends on axioms: [Quot.sound]
+'ShiftNet.Indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Indexed.raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Knows.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Integral.lean
+'ShiftNet.Can' depends on axioms: [propext, Quot.sound]
+'ShiftNet.Can.of_known' depends on axioms: [propext, Quot.sound]
+'ShiftNet.Can.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Can.rewrite' depends on axioms: [propext, Quot.sound]
+'ShiftNet.Can.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Can.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Can.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.recover_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Can.transmit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Clear.lean
+'ShiftNet.Coordinates.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Coordinates.level_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Coordinates.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Coordinates.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Coordinates.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Coordinates.clear_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Scaled.lean
+'ShiftNet.Coordinates.integer_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Groups.lean
+'ShiftNet.Groups' does not depend on any axioms
+'ShiftNet.Groups.make' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.groups_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Enlarge.lean
+'ShiftNet.Groups.enlarged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Groups.old_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Groups.project' does not depend on any axioms
+'ShiftNet.Groups.tape' depends on axioms: [propext]
+'ShiftNet.Groups.to_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Groups.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Groups.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Overlay.lean
+'ShiftNet.Knows.includeTape' depends on axioms: [Quot.sound]
+'ShiftNet.overlay' does not depend on any axioms
+'ShiftNet.combine' depends on axioms: [propext]
+'ShiftNet.recover' depends on axioms: [propext, Quot.sound]
+
+Checking lean/Abelian.lean
+'ShiftNet.Learns' depends on axioms: [Quot.sound]
+'ShiftNet.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.applyTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.input_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.mix_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Knows.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Layer.lean
+'ShiftNet.Layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.packet_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.layer_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Transform.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Universal.lean
+'ShiftNet.Universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.overlay_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.two_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Digits.lean
+'ShiftNet.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.clears' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.binaryCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.ternaryCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Fourier.lean
+'ShiftNet.Radix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Radix.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Radix.character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Radix.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Radix.eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Radix.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Radix.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Radix.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Radix.transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Radices.lean
+'ShiftNet.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.binaryTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.ternaryTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Sizing.lean
+'ShiftNet.fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Reduction.lean
+'ShiftNet.Budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.grid_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.make_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Recipe.lean
+'ShiftNet.Recipe' does not depend on any axioms
+'ShiftNet.entry' does not depend on any axioms
+'ShiftNet.Recipe.value' does not depend on any axioms
+'ShiftNet.Recipe.allowed' depends on axioms: [Quot.sound]
+'ShiftNet.Recipe.mono' depends on axioms: [Quot.sound]
+'ShiftNet.Recipe.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Buildable' depends on axioms: [propext, Quot.sound]
+'ShiftNet.Buildable.mono' depends on axioms: [propext, Quot.sound]
+'ShiftNet.available' depends on axioms: [propext, Quot.sound]
+'ShiftNet.available_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Knows.time' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Schedule.lean
+'ShiftNet.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.first_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.first_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Cluster.lean
+'ShiftNet.Cluster.spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Cluster.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Cluster.mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Cluster.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Cluster.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Cluster.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Cluster.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Cluster.bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Cluster.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Cubic.lean
+'ShiftNet.Cluster.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Cluster.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Simulation.lean
+'ShiftNet.Cluster.restrict' does not depend on any axioms
+'ShiftNet.Cluster.tape' depends on axioms: [propext, Quot.sound]
+'ShiftNet.Cluster.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Cluster.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Regular.lean
+'ShiftNet.combined_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.population_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.regularize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.cubic_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Growth.lean
+'ShiftNet.Fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.digits_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Fast.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.eventual_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Rate.lean
+'ShiftNet.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Exponent.lean
+'ShiftNet.Advantage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.from_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Exchange.lean
+'ShiftNet.Schedule.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Schedule.exchange_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Schedule.scatter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Schedule.permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Network.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Separate.lean
+'ShiftNet.Network.target_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Network.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Sessions.lean
+'ShiftNet.Network.Sessions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Network.Sessions.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Network.Sessions.per_session' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Network.Sessions.budget_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Network.Sessions.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Network.matching_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Partners.lean
+'ShiftNet.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.assign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.from_one_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Partners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.partners' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 162 Lean files from openai/math at d8a83e95f2784780115951f4e26343f0de305676.
+5a33d5d8cc68cf2054e6a3e4d7f3054b0ea4a18793f6481118229ab8572154b1 PrimeGroup0.lean
+8a1efbcefea5defb7662862ed83f691712f22eca1285d021f41bbf1b466dccc6 PrimeGroup1.lean
+7dfa4ec7dfedde7b0a448f139c24b2c1e3ed82afc48dcdf3f55a255c4a9e7665 PrimeGroup2.lean
+1fb22dd790fb3ff07a1eebf26cb1f50320e2e04f97bd6009f098861fda56b940 PrimeGroup3.lean
+Checking upstream PrimeGroup0
+Checking upstream PrimeGroup1
+Checking upstream PrimeGroup2
+PrimeGroup2.lean:1919:7: warning: `eval.match_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+Checking upstream PrimeGroup3
+
+Checking lean/Programs.lean
+'ShiftNet.Built.move' does not depend on any axioms
+'ShiftNet.values' depends on axioms: [propext]
+'ShiftNet.implement' depends on axioms: [propext]
+'ShiftNet.import_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking lean/Main.lean
+'OAI.LinearAlgebra.FiniteFourier.uniformPrimeKernelBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.inverse_unit' does not depend on any axioms
+'ShiftNet.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.fast_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.fast_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.all_pairs_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked 43 modules and 230 axiom reports.

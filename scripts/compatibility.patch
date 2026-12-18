@@ -1,0 +1,418 @@
+--- OAI/LinearAlgebra/FiniteFourier/PrimeMonomialFactors.lean
++++ OAI/LinearAlgebra/FiniteFourier/PrimeMonomialFactors.lean
+@@ -48,7 +48,7 @@
+         · rw [Fin.prod_univ_succ]
+           simp only [Fin.cons_zero, Fin.cons_succ, ← hf]
+           rw [← Multiset.singleton_add, Multiset.toFinsupp_add, Multiset.toFinsupp_singleton,
+-            X, monomial_mul_monomial, one_mul]
++            X, monomial_mul, one_mul]
+   simpa only [Finsupp.toMultiset_toFinsupp] using aux d.toMultiset b hb
+     (by simpa only [Finsupp.card_toMultiset, Function.id_def] using hd)
+ 
+--- OAI/LinearAlgebra/FiniteFourier/PrimeQuery.lean
++++ OAI/LinearAlgebra/FiniteFourier/PrimeQuery.lean
+@@ -50,7 +50,7 @@
+     ∑ z : ZMod ℓ, digitPhase hζ (z * b) = if b = 0 then (ℓ : K) else 0 := by
+   by_cases hb : b = 0
+   · simp [hb, ZMod.card]
+-  rw [ite_eq_right hb]
++  rw [if_neg hb]
+   let S := ∑ z : ZMod ℓ, digitPhase hζ (z * b)
+   have hshift : digitPhase hζ b * S = S := calc
+     _ = ∑ z : ZMod ℓ, digitPhase hζ ((1 + z) * b) := by
+@@ -97,8 +97,8 @@
+     have heq : (a : ZMod ℓ) * X - (t - y) = 0 ↔ X = freq := by
+       rw [sub_eq_zero, eq_comm, ← a.inv_mul_eq_iff_eq_mul, eq_comm]
+     by_cases hX : X = freq
+-    · rw [ite_eq_left hX, ite_eq_left (heq.mpr hX)]
+-    · rw [ite_eq_right hX, ite_eq_right (heq.not.mpr hX), mul_zero]
++    · rw [if_pos hX, if_pos (heq.mpr hX)]
++    · rw [if_neg hX, if_neg (heq.not.mpr hX), mul_zero]
+   simp_rw [inner]
+   simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true, freq]
+ 
+--- OAI/LinearAlgebra/FiniteFourier/PrimeAffineStage.lean
++++ OAI/LinearAlgebra/FiniteFourier/PrimeAffineStage.lean
+@@ -17,10 +17,10 @@
+   ext d
+   by_cases hd : d = 0
+   · subst d
+-    simp [coeff_C_mul, coeff_X]
++    simp [MvPolynomial.coeff_sum, coeff_C_mul, coeff_X]
+   by_cases hsingle : ∃ i, d = Finsupp.single i 1
+   · obtain ⟨a,rfl⟩ := hsingle
+-    simp [coeff_C_mul, coeff_X, Finsupp.single_eq_single_iff, mul_ite, Ne.symm hd]
++    simp [MvPolynomial.coeff_sum, coeff_C_mul, coeff_X, Finsupp.single_eq_single_iff, mul_ite, Ne.symm hd]
+   · have hcoeff : p.coeff d = 0 := by
+       apply notMem_support_iff.mp
+       intro hm
+@@ -30,7 +30,7 @@
+         change d.sum (fun _ k => k) ≠ 0 at hpos
+         omega))
+     have hne (a : σ) : Finsupp.single a 1 ≠ d := fun h => hsingle ⟨a, h.symm⟩
+-    simp [coeff_C_mul, coeff_X, hcoeff, Ne.symm hd, hne]
++    simp [MvPolynomial.coeff_sum, coeff_C_mul, coeff_X, hcoeff, Ne.symm hd, hne]
+ 
+ /-- Every polynomial matrix with affine entries is the same fixed scalar
+ pencil at every assignment of the variables. -/
+--- OAI/LinearAlgebra/FiniteFourier/PrimeCyclotomicExtension.lean
++++ OAI/LinearAlgebra/FiniteFourier/PrimeCyclotomicExtension.lean
+@@ -89,8 +89,8 @@
+ theorem primeCyclotomicExtension_nontrivial [Nontrivial R] (ζ : R) (a : ℕ) :
+     Nontrivial (PrimeCyclotomicExtension ζ p a) := by
+   have hpos := pow_pos (Fact.out : p.Prime).pos a
+-  apply (AdjoinRoot.nontrivial_iff_of_monic (monic_X_pow_sub_C ζ hpos.ne')).mpr
+-  exact natDegree_pos_iff_degree_pos.mp (by rwa [natDegree_X_pow_sub_C])
++  let B := AdjoinRoot.powerBasisAux' (monic_X_pow_sub_C ζ hpos.ne')
++  exact ⟨_,_,B.ne_zero ⟨0,by rwa [natDegree_X_pow_sub_C]⟩⟩
+ 
+ /-- Raising the extension generator to the complementary prime power gives the
+ smaller clock root, with unit differences from one in all interior powers. -/
+--- OAI/LinearAlgebra/FiniteFourier/PrimeBitRectangles.lean
++++ OAI/LinearAlgebra/FiniteFourier/PrimeBitRectangles.lean
+@@ -96,7 +96,7 @@
+     (hd : ¬ ℓ ∣ bitCutDistance R.1) {v w : BitLabel L b}
+     (hs : v ∈ bitSources R) (ht : w ∈ bitTargets R) :
+     routingGram ℓ L (2 ^ b) (bitLabelIndex L b v) (bitLabelIndex L b w) = 0 := by
+-  simp only [routingGram_apply, routingDistance_bitRectangle R hs ht, ite_eq_right hd]
++  simp only [routingGram_apply, routingDistance_bitRectangle R hs ht, if_neg hd]
+ 
+ /-- Rectangles at distances nonzero modulo `ℓ`, with any coefficient depending
+ only on distance, sum to the indicated correction matrix entry. -/
+@@ -111,7 +111,7 @@
+   rw [Finset.sum_eq_single R, routingDistance_bitRectangle R hR.1 hR.2]
+   · by_cases hd : ℓ ∣ bitCutDistance R.1 <;> simp [hR.1, hR.2, hd]
+   · intro R' _ hne
+-    apply ite_eq_right
++    apply if_neg
+     exact fun h => hne (huniq R' ⟨h.1, h.2.1⟩)
+   · simp
+ 
+--- OAI/LinearAlgebra/FiniteFourier/PrimeRectangleCharged.lean
++++ OAI/LinearAlgebra/FiniteFourier/PrimeRectangleCharged.lean
+@@ -64,7 +64,7 @@
+         exact ⟨fun _ => rfl, fun i => (Finset.mem_filter.mp (hs i.property)).2⟩
+     simp only [h]
+   · intro a _ hne
+-    exact ite_eq_right fun h => hne (funext h.1)
++    exact if_neg fun h => hne (funext h.1)
+   · simp
+ 
+ /-- Weighted overlaps are binomial coefficients in the number of agreement positions. -/
+--- OAI/LinearAlgebra/FiniteFourier/PrimeRectangleSystem.lean
++++ OAI/LinearAlgebra/FiniteFourier/PrimeRectangleSystem.lean
+@@ -44,7 +44,7 @@
+ theorem dimension_pos : 0 < S.D := by
+   by_contra! h
+   have hn := S.norm_one (fun _ _ => false)
+-  have : IsEmpty (Fin S.D) := Fin.isEmpty_iff.mpr (Nat.eq_zero_of_le_zero h)
++  have : IsEmpty (Fin S.D) := by rw [Nat.eq_zero_of_le_zero h]; infer_instance
+   simp at hn
+ 
+ /-- Opposite endpoints of a free rectangle are perpendicular in the common form. -/
+--- OAI/LinearAlgebra/FiniteFourier/PrimeSpectrumEquiv.lean
++++ OAI/LinearAlgebra/FiniteFourier/PrimeSpectrumEquiv.lean
+@@ -43,7 +43,7 @@
+   · subst y
+     simp
+   · obtain ⟨i, hi⟩ : ∃ i, x i ≠ y i := Function.ne_iff.mp h
+-    exact Finset.prod_eq_zero (Finset.mem_univ i) (ite_eq_right hi)
++    exact Finset.prod_eq_zero (Finset.mem_univ i) (if_neg hi)
+ 
+ /-- Row orthogonality for the Fourier transform on two digit tuples. -/
+ theorem primeSpectrum_orthogonality (hζ : IsPrimitiveRoot ζ ℓ) [PrimeSpectrumOrthogonal hζ]
+--- OAI/LinearAlgebra/FiniteFourier/PrimeEndpointCost.lean
++++ OAI/LinearAlgebra/FiniteFourier/PrimeEndpointCost.lean
+@@ -59,6 +59,7 @@
+     by_cases ht : t = u <;>
+       simp [Circuit.matrix, Circuit.eval, Readout.eval, Matrix.blockDiagonal_apply,
+         ht, hxy, primeTransform]
++    exact (Finset.prod_eq_one (fun k _ => by have := k.isLt; omega)).symm
+   | succ d ih =>
+     let X := Fin (d * f) → Fin ℓ
+     let Y := Fin f → Fin ℓ
+--- OAI/LinearAlgebra/FiniteFourier/TernaryFourierWord.lean
++++ OAI/LinearAlgebra/FiniteFourier/TernaryFourierWord.lean
+@@ -40,7 +40,7 @@
+     simp [q, Circuit.matrix, Circuit.eval, Readout.eval, gridTensor, Function.comp_def]
+   · obtain ⟨i, hi⟩ : ∃ i, p (x i) ≠ y i := not_forall.mp fun h' => h (funext h')
+     have hz : (∏ t, if p (x t) = y t then c (x t) else 0) = 0 :=
+-      Finset.prod_eq_zero (Finset.mem_univ i) (ite_eq_right hi)
++      Finset.prod_eq_zero (Finset.mem_univ i) (if_neg hi)
+     simpa [q, Circuit.matrix, Circuit.eval, Readout.eval, gridTensor, Pi.single_apply, h,
+       eq_comm] using hz.symm
+ 
+--- OAI/Computability/FourierCircuit/Shears.lean
++++ OAI/Computability/FourierCircuit/Shears.lean
+@@ -33,10 +33,7 @@
+       simp only [Program.dirtyEval]
+       rw [show Fin.init (z + z') = Fin.init z + Fin.init z' from rfl,
+         ih, Gate.eval_add]
+-      convert snoc_add (p.dirtyEval x (Fin.init z)) (p.dirtyEval x' (Fin.init z'))
+-        (z (Fin.last k) + g.eval (p.dirtyEval x (Fin.init z)))
+-        (z' (Fin.last k) + g.eval (p.dirtyEval x' (Fin.init z'))) using 1 ;
+-        (try simp only [Pi.add_apply]) ; congr 1 ; ring
++      simp only [Pi.add_apply, add_add_add_comm (z (Fin.last k)) (z' (Fin.last k)), snoc_add]
+ 
+ theorem Program.dirtyEval_clean {n k : ℕ} (p : Program n k) (x : Fin n → ℂ) :
+     p.dirtyEval x 0 = p.eval x := by
+--- OAI/Computability/FourierCircuit/TensorTools.lean
++++ OAI/Computability/FourierCircuit/TensorTools.lean
+@@ -401,7 +401,7 @@
+   have hSe (b : t) : S (e b) = b := by
+     dsimp only [S]
+     have hb : ∃ c : t, e c = e b := ⟨b,rfl⟩
+-    rw [dite_eq_left hb]
++    rw [dif_pos hb]
+     exact congrArg Subtype.val (e.injective hb.choose_spec)
+   have hspanS : Submodule.span K (Set.range S) = Submodule.span K (t : Set (β → K)) := by
+     apply le_antisymm
+@@ -424,7 +424,7 @@
+     rw [hVS]
+ 
+     dsimp [S]
+-    apply dite_eq_right
++    apply dif_neg
+     simpa [I] using hi
+   · intro i hi
+     obtain ⟨b, _, rfl⟩ := Finset.mem_map.mp hi
+--- OAI/Computability/FourierCircuit/Triangular.lean
++++ OAI/Computability/FourierCircuit/Triangular.lean
+@@ -115,7 +115,7 @@
+   ext a b
+   simp only [truncMatrix, Matrix.mul_apply]
+   by_cases hab : b.val ≤ a.val
+-  · rw [ite_eq_left hab, PowerSeries.coeff_mul]
++  · rw [if_pos hab, PowerSeries.coeff_mul]
+     let S : Finset (Fin t) := Finset.univ.filter (fun k => b.val ≤ k.val ∧ k.val ≤ a.val)
+     have hs : (∑ k : Fin t,
+         (if k.val ≤ a.val then PowerSeries.coeff (a.val-k.val) F else 0) *
+@@ -150,7 +150,7 @@
+         · change b.val + p.2 - b.val = p.2; omega
+     · intro k hk
+       rfl
+-  · rw [ite_eq_right hab]
++  · rw [if_neg hab]
+     symm
+     apply Finset.sum_eq_zero
+     intro k hk
+--- OAI/LinearAlgebra/FiniteFourier/TernaryCycleFourier.lean
++++ OAI/LinearAlgebra/FiniteFourier/TernaryCycleFourier.lean
+@@ -26,7 +26,11 @@
+ def ternaryCycleInv (a t : R) : Matrix (Fin 3) (Fin 3) R :=
+   !![t, a^2*t, -a*t; -a*t, t, a^2*t; a^2*t, -a*t, t]
+ 
+-theorem ternaryCycleSum_mul_inv (a t : R) (ht : (1+a^3)*t=1) :
++omit [CommRing R] in
++@[local simp] private theorem readThird (x : R) (f : Fin 2 → R) :
++     Matrix.vecCons x f (2 : Fin 3) = f 1 := rfl
++ 
++ theorem ternaryCycleSum_mul_inv (a t : R) (ht : (1+a^3)*t=1) :
+     ternaryCycleSum a * ternaryCycleInv a t = 1 := by
+   ext i j
+   fin_cases i <;> fin_cases j <;>
+@@ -46,7 +50,7 @@
+   rw [fourier_explicit ζ hζ]
+   ext i j
+   fin_cases i <;> fin_cases j <;>
+-    norm_num [ternaryCycleSum, eigenvalues, Matrix.diagonal_mul, Matrix.mul_apply,
++    norm_num [ternaryCycleSum, eigenvalues, Matrix.diagonal_apply, Fin.ext_iff, Matrix.mul_apply,
+       Fin.sum_univ_three] <;>
+     first | ring1 | linear_combination -a*(ζ-1)*hζ | linear_combination -a*ζ*(ζ-1)*hζ
+ 
+@@ -73,7 +77,7 @@
+   rw [fourier_explicit ζ hζ]
+   ext i j
+   fin_cases i <;> fin_cases j <;>
+-    norm_num [reverseScale, Equiv.swap_apply_def, Matrix.mul_apply, Fin.sum_univ_three,
++    norm_num [reverseScale, Equiv.swap_apply_def, Fin.ext_iff, Matrix.mul_apply, Fin.sum_univ_three,
+       Matrix.one_apply] <;>
+     first | linear_combination ht | linear_combination t*hζ |
+       linear_combination ht + 2*t*(ζ-1)*hζ | linear_combination t*(ζ^2-ζ+1)*hζ
+--- OAI/LinearAlgebra/FiniteFourier/TernaryShearIsolation.lean
++++ OAI/LinearAlgebra/FiniteFourier/TernaryShearIsolation.lean
+@@ -16,6 +16,9 @@
+ open Matrix
+ 
+ variable {R : Type*} [CommRing R] {ζ : R}
++
++@[local simp] private theorem thirdEntry {D : Type*} (x : D) (f : Fin 2 → D) :
++    Matrix.vecCons x f (2 : Fin 3) = f 1 := rfl
+ 
+ private abbrev unitDiag (d : Fin 3 → Rˣ) : Matrix (Fin 3) (Fin 3) R :=
+   Matrix.diagonal fun i => (d i : R)
+--- OAI/LinearAlgebra/FiniteFourier/GeometricNewton.lean
++++ OAI/LinearAlgebra/FiniteFourier/GeometricNewton.lean
+@@ -128,7 +128,9 @@
+     ext i j
+     simp [p, L, geometricNewtonPolynomial, geometricNewtonMatrix, Polynomial.eval_prod]
+   have hP : P.IsUpperTriangular :=
+-    matrixOfPolynomials_isUpperTriangular p (fun i ↦ (hdeg i).le)
++    by
++      intro i j hij
++      exact Polynomial.coeff_eq_zero_of_natDegree_lt (by rw [hdeg j]; exact hij : (p j).natDegree < i.val)
+   have hL : L.IsLowerTriangular := geometricNewtonMatrix_lower a q
+   have hPl : Pᵀ.IsLowerTriangular := hP.transpose
+   have hV : Vᵀ = V := by
+--- OAI/LinearAlgebra/FiniteFourier/PrimeCoefficientRing.lean
++++ OAI/LinearAlgebra/FiniteFourier/PrimeCoefficientRing.lean
+@@ -34,8 +34,9 @@
+ 
+ instance (p : ℕ) [Fact p.Prime] : Nontrivial (PrimeCoefficientRing p) := by
+   let := radixBase_nontrivial p
+-  apply (AdjoinRoot.nontrivial_iff_of_monic (cyclotomic.monic p _)).mpr
+-  rw [← natDegree_pos_iff_degree_pos, natDegree_cyclotomic]
++  let B := AdjoinRoot.powerBasisAux' (cyclotomic.monic p (PrimeRadixBase p))
++  refine ⟨_,_,B.ne_zero ⟨0,?_⟩⟩
++  rw [natDegree_cyclotomic]
+   exact Nat.totient_pos.mpr (Fact.out : p.Prime).pos
+ 
+ theorem primeCoefficientRing_radix_unit (p : ℕ) : IsUnit (p : PrimeCoefficientRing p) := by
+--- OAI/LinearAlgebra/FiniteFourier/ToeplitzCirculant.lean
++++ OAI/LinearAlgebra/FiniteFourier/ToeplitzCirculant.lean
+@@ -39,12 +39,12 @@
+     (if _ < a then c _ else c _)
+   by_cases h : j.val ≤ i.val
+   · rw [Fin.sub_val_of_le (show Fin.castLE (by omega : e ≤ b) j ≤ Fin.castLE (by omega) i from h)]
+-    simp only [Fin.val_castLE, ite_eq_left (show i.val - j.val < a by omega)]
++    simp only [Fin.val_castLE, if_pos (show i.val - j.val < a by omega)]
+     congr 1
+     omega
+   · rw [Fin.val_sub]
+     simp only [Fin.val_castLE, Nat.mod_eq_of_lt (show b - j.val + i.val < b by omega),
+-      ite_eq_right (show ¬ b - j.val + i.val < a by omega)]
++      if_neg (show ¬ b - j.val + i.val < a by omega)]
+     congr 1
+     omega
+ 
+--- OAI/LinearAlgebra/FiniteFourier/FixedConvolution.lean
++++ OAI/LinearAlgebra/FiniteFourier/FixedConvolution.lean
+@@ -71,7 +71,7 @@
+     RealizableAtMost (fixedConvolutionMatrix y) P.cost := by
+   have h := (realizableAtMost_jacobian φ (Sum.elim (fun _ => 0) y) P out).submatrix id
+     (Function.Embedding.inl : Fin n ↪ Fin n ⊕ Fin n)
+-  convert h using 1
++  refine (congrArg (fun M : Matrix (Fin (2*n-1)) (Fin n) K => RealizableAtMost M P.cost) ?_).mpr h
+   ext d i
+   change _ = derivativeRow φ _ (registerPolynomial P (out d)) (.inl i)
+   rw [hP d, derivativeRow_convolution_left]
+@@ -88,7 +88,7 @@
+     rw [Finset.sum_eq_single k]
+     · simp [k, Nat.add_sub_of_le h.1]
+     · intro j _ hj
+-      apply ite_eq_right
++      apply if_neg
+       intro he
+       apply hj
+       apply Fin.ext
+@@ -97,7 +97,7 @@
+     · simp
+   · apply Finset.sum_eq_zero
+     intro j _
+-    apply ite_eq_right
++    apply if_neg
+     intro he
+     apply h
+     have := j.isLt
+@@ -112,7 +112,7 @@
+   let low (i : Fin n) : Fin (2*n-1) := ⟨i.val, by have := i.isLt; omega⟩
+   have h := (hP.realizable_fixed φ (fun j => PowerSeries.coeff j.val f)).submatrix low
+     (Function.Embedding.refl (Fin n))
+-  convert h using 1
++  refine (congrArg (fun M : Matrix (Fin n) (Fin n) K => RealizableAtMost M P.cost) ?_).mpr h
+   ext i j
+   simp only [ExactFourier.CoefficientTime.truncMatrix, Matrix.submatrix_apply,
+     Function.Embedding.refl_apply, fixedConvolutionMatrix_apply, low]
+@@ -128,7 +128,7 @@
+   let middle (i : Fin a) : Fin (2*(2*a)-1) := ⟨a+i.val, by have := i.isLt; omega⟩
+   let y (j : Fin (2*a)) := c ((j.val : ℤ)-a)
+   have h := (hP.realizable_fixed φ y).submatrix middle (Fin.castLEEmb (by omega : a ≤ 2*a))
+-  convert h using 1
++  refine (congrArg (fun M : Matrix (Fin a) (Fin a) K => RealizableAtMost M P.cost) ?_).mpr h
+   ext i j
+   have hi := i.isLt
+   have hj := j.isLt
+--- OAI/LinearAlgebra/FiniteFourier/PrimeRectangleFreeCounts.lean
++++ OAI/LinearAlgebra/FiniteFourier/PrimeRectangleFreeCounts.lean
+@@ -68,7 +68,7 @@
+     let v : BitLetter b := fun j => if h : j.val < i.val then prefixBits ⟨j.val, h⟩ else bit
+     refine ⟨v, Prod.ext (funext fun j => ?_) ?_⟩
+     · change (if h : j.val < i.val then prefixBits ⟨j.val, h⟩ else bit) = prefixBits j
+-      rw [dite_eq_left j.isLt]
++      rw [dif_pos j.isLt]
+     · simp [leftBitRecord, v]
+ 
+ /-- Every source record can be completed to a full label. -/
+--- OAI/LinearAlgebra/FiniteFourier/PrimeRectangleTransfer.lean
++++ OAI/LinearAlgebra/FiniteFourier/PrimeRectangleTransfer.lean
+@@ -17,7 +17,7 @@
+ 
+ theorem dim_pos : 0 < G.D := by
+   by_contra! h
+-  have : IsEmpty (Fin G.D) := Fin.isEmpty_iff.mpr (Nat.eq_zero_of_le_zero h)
++  have : IsEmpty (Fin G.D) := by rw [Nat.eq_zero_of_le_zero h]; infer_instance
+   let v : BitLabel L b := fun _ _ => false
+   have hv := G.vector_self v
+   have he : G.vector v = 0 := Subsingleton.elim _ _
+--- OAI/LinearAlgebra/FiniteFourier/PrimeCommonQuery.lean
++++ OAI/LinearAlgebra/FiniteFourier/PrimeCommonQuery.lean
+@@ -57,13 +57,13 @@
+       Prod.mk.injEq .. |>.to_iff
+     simp only [Matrix.submatrix_apply, primeCommonKernel]
+     by_cases h : (primeCommonQueryPack j i).2 = (primeCommonQueryPack j o).2
+-    · rw [ite_eq_left h, ite_eq_left (hs.mp h), mul_one, Fintype.card_prod]
++    · rw [if_pos h, if_pos (hs.mp h), mul_one, Fintype.card_prod]
+       congr 2
+       change (↑a⁻¹ : ZMod ℓ) * ∑ c, ∑ u, (i.1 (primeQueryActiveSlot j (c,u)) -
+         o.1 (primeQueryActiveSlot j (c,u))) * (o.2 (primeQueryActiveSlot j (c,u)) -
+           i.2 (primeQueryActiveSlot j (c,u))) = _
+       simp only [Fintype.sum_prod_type, Finset.mul_sum, mul_assoc, mul_left_comm (↑a⁻¹ : ZMod ℓ)]
+-    · rw [ite_eq_right h, ite_eq_right (hs.not.mp h), mul_zero]
++    · rw [if_neg h, if_neg (hs.not.mp h), mul_zero]
+   · congr 1
+     exact Finset.sum_congr (by ext; simp) fun X _ => Finset.sum_congr (by ext; simp) fun Z _ => rfl
+ 
+--- OAI/LinearAlgebra/FiniteFourier/PrimeRoutedFree.lean
++++ OAI/LinearAlgebra/FiniteFourier/PrimeRoutedFree.lean
+@@ -35,7 +35,7 @@
+   by_cases ht : t = o
+   · subst t
+     change (if o = o then q.output x else Readout.zero).eval _ = _
+-    rw [ite_eq_left rfl]
++    rw [if_pos rfl]
+     change q.eval (Pi.single (s,y) 1) x = _
+     rw [Circuit.eval_rewire]
+     by_cases hs : s = i
+--- OAI/LinearAlgebra/FiniteFourier/PrimeEndpointFactor.lean
++++ OAI/LinearAlgebra/FiniteFourier/PrimeEndpointFactor.lean
+@@ -87,7 +87,7 @@
+   simp only [Matrix.submatrix_apply, primeCommonKernel, hs, ht]
+   by_cases h : (s i.2).2 = (t o.2).2
+   · have hsi : s.symm ((s i.2).1, (t o.2).2) = i.2 := by rw [← h]; simp
+-    simp only [ite_eq_left h, w, hsi, endpointPair_quadratic, hx, hz, hc]
++    simp only [if_pos h, w, hsi, endpointPair_quadratic, hx, hz, hc]
+     -- Combine the five phases while keeping the common normalization outside the character.
+     let ψ := digitPhase hζ
+     let b := (↑(a⁻¹) : ZMod ℓ)
+--- OAI/LinearAlgebra/FiniteFourier/PrimeEndpointAuxiliary.lean
++++ OAI/LinearAlgebra/FiniteFourier/PrimeEndpointAuxiliary.lean
+@@ -221,7 +221,7 @@
+   classical
+   rw [endpoint_query_chirp, endpointSharedAuxMatrix, Matrix.of_apply, endpointAuxAddChart_matrix]
+   by_cases hd : (endpointDigitSplit v).1 = o.2.1
+-  · rw [hd, ite_eq_left rfl]
++  · rw [hd, if_pos rfl]
+     ac_rfl
+   · simp [hd]
+ 
+--- OAI/LinearAlgebra/FiniteFourier/PrimeEndpointPairCost.lean
++++ OAI/LinearAlgebra/FiniteFourier/PrimeEndpointPairCost.lean
+@@ -42,7 +42,7 @@
+       (primeCommonPack (b q), n) (primeCommonPack x, m)
+   by_cases hm : m = n
+   · subst n
+-    rw [ite_eq_left rfl, Matrix.blockDiagonal_apply_eq, primeTransform_commonPack hζ]
++    rw [if_pos rfl, Matrix.blockDiagonal_apply_eq, primeTransform_commonPack hζ]
+     unfold endpointPairFourier
+     congr 1
+     simp only [Finset.mul_sum, ← Finset.sum_add_distrib, b, primeCommonSwapScale,

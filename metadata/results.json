@@ -1,0 +1,52 @@
+{
+  "title": "All-pairs network coding from exact Fourier circuits",
+  "author": "Joshua Nunley",
+  "version": "0.1.0",
+  "date": "2026-12-18",
+  "field": "Network coding / Circuit complexity",
+  "short_title": "All-pairs network coding",
+  "summary": "An integer linear schedule for all ordered pairs on sparse undirected graphs, with a routing gap of logarithmic exponent at least one half in the limit.",
+  "keywords": [
+    "network-coding",
+    "multiple-unicast",
+    "fractional-routing",
+    "fourier-transform",
+    "linear-circuits",
+    "tensor-powers",
+    "lean4",
+    "mathlib"
+  ],
+  "problem": "How small can the common undirected edge capacity be when every vertex sends an independent symbol to every other vertex on a bounded-degree graph?",
+  "scope": "Finite, causal, integer-linear schedules. Both directions use the same edge budget. One code works for every abelian group. Local operations, memory and rounds are unrestricted.",
+  "results": {
+    "finite": {
+      "theorem": "ShiftNet.reduction",
+      "statement": "If the binary and ternary transforms on p^j <= n positions each take at most m gates per position and 4m+6 <= n, there is a graph on n vertices of degree at most 20 with common load at most 1600 n (6m+9)."
+    },
+    "regular": {
+      "theorem": "ShiftNet.cubic_reduction",
+      "statement": "On 20n vertices the same hypotheses give a simple cubic bipartite graph with common load at most 64080 (20n) (6m+9)."
+    },
+    "asymptotic": {
+      "theorem": "ShiftNet.all_pairs_exponent",
+      "statement": "For every a > 1/2 and all sufficiently large n, both families support all ordered pairs at common capacity O_a(N log(N)^a), against fractional routing capacity Omega(N log N). Here N is the actual number of vertices. On the cubic family a matching of distinct terminals has the same order of guaranteed advantage using blocks of N symbols."
+    }
+  },
+  "formalization": {
+    "file": "lean/Main.lean",
+    "lean": "4.33.1",
+    "mathlib": "v4.33.1",
+    "upstream": "openai/math",
+    "commit": "d8a83e95f2784780115951f4e26343f0de305676",
+    "theorem": "OAI.LinearAlgebra.FiniteFourier.uniformPrimeKernelBound",
+    "source_files": 162,
+    "compatibility_changes": "scripts/compatibility.patch"
+  },
+  "limitations": [
+    "The external Wang–Wu lower bound, high-girth corollary and throughput interpretation are outside the Lean theorem.",
+    "Optimality concerns the exponent of the infimum of normalized all-pairs linear capacity in characteristic two. The best possible advantage for general multiple unicast remains open.",
+    "No claim of priority. Independent human review is outstanding."
+  ],
+  "ai_disclosure": "AI_USE.md",
+  "repository": "https://github.com/joshnunley/fourier-unicast"
+}
