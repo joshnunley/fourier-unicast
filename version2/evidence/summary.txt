@@ -1,0 +1,11 @@
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Linux dependency units Proof17701772, Proof177401772, Proof18001771, Proof18001772, Proof180771, Proof19101401984
+Linux project unit Final
+Source manifest SHA-256 4c88abf3a3e26f7237ca7f27021e33aa0f71b8fd0c9d223a90d97b0c05bb7938
+Dependency units 406
+Project units 4
+Axiom reports 581
+Distinct names 579
+Dependency warnings 3
+Project warnings 0

@@ -5,8 +5,8 @@ title: All-pairs network coding from exact Fourier circuits (proofs and reproduc
 authors:
 - family-names: Nunley
   given-names: Joshua
-version: 0.1.0
-date-released: '2026-12-18'
+version: 0.2.0
+date-released: '2026-12-20'
 repository-code: https://github.com/joshnunley/fourier-unicast
 keywords:
 - network-coding
@@ -24,6 +24,6 @@ preferred-citation:
   - family-names: Nunley
     given-names: Joshua
   year: 2026
-  version: 0.1.0
+  version: 0.2.0
   notes: Research preprint with substantial AI assistance. See AI_USE.md.
-  url: https://github.com/joshnunley/fourier-unicast/blob/v0.1.0/paper/paper.pdf
+  url: https://github.com/joshnunley/fourier-unicast/blob/v0.2.0/version2/paper/main.pdf

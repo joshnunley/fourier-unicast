@@ -1,0 +1,491 @@
+% Version 2 of Hexagon 2612.04518.
+% Release: https://github.com/joshnunley/fourier-unicast/tree/v0.2.0/version2
+% Original paper/paper.md SHA-256: d0e0e009e973ff0fd52229fb66feb50bd319a053543c05bc6e4f4ebea0667447
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.05in,top=1in,bottom=1.04in,footskip=.43in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{xcolor,booktabs,array,longtable,calc}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{132D44}
+\definecolor{linkblue}{HTML}{135A80}
+\hypersetup{colorlinks=true,urlcolor=linkblue,linkcolor=linkblue,
+  pdfauthor={Joshua Nunley},pdftitle={All-pairs network coding from exact Fourier circuits}}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\large\bfseries\color{ink}}{}{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{3pt}
+\setlength{\parskip}{4pt plus .8pt minus .6pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\setlist{leftmargin=*,itemsep=1.5pt,topsep=2pt}
+\setlength{\LTpre}{4pt}
+\setlength{\LTpost}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} All-pairs network coding from exact Fourier circuits\par}
+\vspace{6pt}
+{\large Joshua Nunley\par}
+{\small Research preprint\enspace$\cdot$\enspace Version 2\enspace$\cdot$\enspace 20 December 2026\par}
+\end{center}
+\begingroup
+\small
+\leftskip=1em \rightskip=1em
+\textbf{Abstract.} We construct simple undirected graphs of maximum degree three on every sufficiently large number \(N\) of vertices. One integer linear schedule exchanges an arbitrary array over any abelian group using \(O_\epsilon(N(\log N)^{1/2+\epsilon})\) symbols per edge, counting both directions together. Fractional routing needs \(\Omega(N\log N)\) on the same graph. For even \(N\) the graph is cubic and bipartite. Two exchanges serve every permutation. Conversely, fix a degree bound, a characteristic and \(\delta>0\). On any sufficiently large graph with this degree bound, fewer than \(N^{\delta N}\) permutations admit a causal linear code with at most \(c\sqrt{\log N}\) total scalar sends per input symbol. The constant \(c>0\) depends only on the degree bound and \(\delta\). The field of that characteristic, block length and code may depend on the permutation. We turn a large family of codes into an all-pairs exchange by adding \(O_\delta(1)\) links per vertex. A block version of the Fourier obstruction gives the matching logarithmic exponent over every field. Lean verifies the construction and converse, including the imported proof of the spectral theorem.\par
+\textbf{AI disclosure.} OpenAI Codex contributed substantially to the mathematics, software, formalization and writing. Human review and peer review are outstanding. See \href{https://github.com/joshnunley/fourier-unicast/blob/v0.1.0/AI_USE.md}{the original release's contribution record}.\par
+\href{https://github.com/joshnunley/fourier-unicast/tree/v0.2.0/version2}{Lean proofs, verification instructions and build records.}\quad\href{https://hexagonmath.org/2612.04518v1}{First preprint version.}\par
+\endgroup
+\section{1. Exchanging an entire array}
+
+Put row \(u\) of an arbitrary \(N\) by \(N\) array at vertex \(u\). At the end, vertex \(v\) must know column \(v\). The entry \(x_{uv}\) is one group element. The diagonal needs no communication. An edge can carry symbols in either direction, and their combined count is its load. We minimize the largest load. Local computation and storage are free.
+
+\textbf{Theorem 1.} For every real \(a>1/2\) there is an \(L>0\) such that for every sufficiently large integer \(n\) the following two graphs exist.
+
+{\small
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Vertices \(N\) & Graph & Demands \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(n\) & Degree at most \(20\) & All ordered pairs \\
+\(20n\) & Cubic bipartite & All ordered pairs, also a matching \\
+\end{longtable}
+}
+
+For all pairs the code has maximum load at most \(LN(\log N)^a\). Every fractional routing with shared edge capacity \(c\) satisfies \(N\log N\le 1640c\). Both claims use the same simple graph. The graph, order of transmissions and integer coefficients are independent of the group. Logs are natural.
+
+For the second graph there is also a directed perfect matching. Each of its \(N/2\) sources can send \(N\) symbols to its partner using at most twice the preceding load. Routing even one unit to each partner requires \(c\ge(\log N)/1312\). The matching and the all-pairs requests are separate experiments.
+
+Thus the coding advantage is \(\Omega_\epsilon((\log N)^{1/2-\epsilon})\) for each fixed \(0<\epsilon<1/2\). The constants are asymptotic. We make no prediction of a practical crossover size.
+
+\section{2. Scope and prior results}
+
+\subsection{What the exponent measures}
+
+Fix a degree bound \(D\ge3\) and a model of communication, either causal linear protocols over fields or universal integer schedules. For each graph, each block length \(b\) per ordered pair and each code with common capacity \(c\), form \(c/(Nb)\). Let \(F(N)\) be its infimum over these choices. Singleton cuts already give a constant lower bound on \(F(N)\). Theorem 1 gives \(F(N)\le O_a((\log N)^a)\) for every fixed \(a>1/2\) when the degree bound is twenty. The same estimate holds for cubic bipartite graphs along \(20\mid N\).
+
+For linear protocols over the algebraic closure of \(\mathbb F_2\), \href{https://hexagonmath.org/pdf/2612.02768v1\#page=8}{Wang and Wu, Theorem 2.1} give, on connected \(d\)-regular multigraphs, a lower bound of order \[
+             N^2 b\,\sqrt{\log N}/\log(2d)
+\] on the sum of capacities, even in a relaxation by local equations and a closure operation. This applies directly to cubic graphs. For maximum degree \(D\), add unused edges to make the degree \(2D\). At vertex \(v\) leave \(2D-\deg v\) stubs. Their total is even. For \(N\ge4\) no vertex holds more than half. List stubs in consecutive groups by vertex and pair opposite positions in the circular list. This creates no loops. Give the new edges zero capacity. Every successful all-pairs graph for a nontrivial alphabet is connected, since values in one component cannot depend on inputs in another. There are at most \(DN/2\) original edges.
+
+Section 11 extends the comparison to all fields for causal linear protocols. For the original comparison, any finite linear code over a characteristic-two field specializes to this setting. Take the finite type \(\mathbb F_2\)-algebra generated by the coefficients. Correctness is a set of polynomial identities on basis inputs, preserved modulo a maximal ideal. The residue field embeds into the algebraic closure by the \href{https://stacks.math.columbia.edu/tag/00FV}{Nullstellensatz}. This keeps the schedule and load bounds. Universal integer codes also work on bits. Thus in both the characteristic-two linear and universal integer models \[
+            \lim_{N\to\infty}\frac{\log F(N)}{\log\log N}=\frac12 .
+\] The cubic statement uses the indicated subsequence. This determines an exponent, leaving room for factors of order \((\log N)^{o(1)}\). It concerns the best all-pairs capacity over sparse graphs. It imposes no matching upper bound on the largest coding advantage over arbitrary graphs and demands.
+
+\subsection{The Fourier connection}
+
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2019.10}{Afshani, Freksen, Kamma and Larsen} connect the cost of cyclic shifts with the undirected multiple-unicast conjecture. \href{https://arxiv.org/pdf/2610.10108\#page=2}{Braverman and He} explicitly observed that fast Fourier circuits already imply a refutation by that route. \href{https://arxiv.org/pdf/2610.09367}{Zhang, Li and Li} give integer codes and polylogarithmic gaps with leaf terminals. \href{https://github.com/chris1234555/ncc-certificate/blob/main/NccCert/UnboundedGap.lean}{Poole} formalized an unbounded gap in Lean using two Fourier circuits and a shift selected by averaging. \href{https://github.com/breadslightlystale/network-coding-gap/releases/tag/v0.1}{Network v0.1} proposes a larger, nearly logarithmic gap for selected binary sessions. Here every vertex, including each relay, serves all destinations on a common alphabet-independent schedule. We make no priority claim.
+
+A close concurrent result is \href{https://hexagonmath.org/pdf/2612.04206v1\#page=15}{Zhou, Sections 2 and 4}. His fixed-access transposition uses simultaneous Walsh shifts over the three-element field and two transposes for permutation. The model counts memory probes. Under variable-count Weak \#ETH, \href{https://hexagonmath.org/pdf/2612.04206v1\#page=25}{Zhou's Lemma 6.4} finds a separated permutation in any family of size at least \(N!/2\) on the fixed probe graph. His framework permits nonlinear local tables. Here all gate locations are terminals on a bounded-degree graph and the same integer instructions work on every abelian group. Section 12 gives an unconditional \(N^{\delta N}\) threshold for linear codes with separate schedules and block lengths on one graph. Related papers of Liu, Li and Li develop \href{https://hexagonmath.org/2612.03864v1}{transcript and contraction bounds} and a \href{https://hexagonmath.org/2612.04200v1}{graph-minor characterization} for the existence of coding advantages. Our question fixes the traffic family and asks for its cost.
+
+\section{3. Protocols and the finite reduction}
+
+A \textbf{channel} is a permutation \(\pi\) of the vertices. At vertex \(v\) the channel points to \(\pi(v)\). Take the underlying simple graph of a list of \(q\) channels. Delete loops and merge edges with the same endpoints. Degree is at most \(2q\). Give each channel a set of \(P\) packet labels per tail. One transmission may be made for each triple of channel, tail and label. A loop uses only local work. On a genuine edge there are at most \(2qP\) available transmissions, including both directions and all coincidences. We use this conservative upper bound even when many labels are unused.
+
+\subsection{From local identities to a causal schedule}
+
+Assign a scalar function of the whole input to each packet. These functions describe the intended values. Initially a vertex knows its row. It can form linear combinations of known scalars and it can learn a packet at the head of its channel if the tail already knows its assigned value. Only finite derivations by these rules count.
+
+To see why this suffices, start with an empty set of delivered packets. In each round add all packets whose values can be formed at their tails using local inputs and the previous set. The sets increase. By induction on its derivation, every attainable scalar can be formed after finitely many rounds. In the combination step take the larger of the two times. In the transmission step add one. Send a packet only at its first available round and fix any witnessing local expression then. Keep the received value for later uses. The set of packets is finite. Ordering by round gives a single acyclic schedule without a repeated charge for a reused value.
+
+\subsection{A quantitative statement}
+
+Let \(G_p(j)=(\mathbb Z/p\mathbb Z)^j\), \(R_2=\mathbb Z[1/2]\) and \(R_3=\mathbb Z[1/3,\omega]\) with \(\omega^2+\omega+1=0\). For \(p=2,3\) use the positive-sign Fourier matrix \[
+       D_{p,j}(f,g)=\prod_{i=1}^j\zeta_p^{f_i g_i},
+       \qquad \zeta_2=-1,\quad\zeta_3=\omega .
+\] A binary gate forms \(au+bv\) from earlier wires with \(a,b\in R_p\). Reuse is permitted. An output may select and scale a wire or be zero.
+
+\textbf{Theorem 2.} Suppose \(m,n\) are nonnegative integers with \(4m+6\le n\). For each of the two radices and every \(p^j\le n\), suppose \(D_{p,j}\) has a circuit with at most \(mp^j\) gates over \(R_p\). Write \(w=6m+9\). The two graphs in Theorem 1 admit integer all-pairs schedules with common loads at most \(1600nw\) and \(64080(20n)w\) respectively.
+
+We prove this statement first. Its use of a bound for all smaller lengths is convenient. Only one length per radix will actually be used.
+
+\section{4. Making a shift circuit serve every vertex}
+
+Fix one radix, \(G=G_p(j)\) and \(s=p^j\). Write \(D=D_{p,j}\). The character identity gives \(D(f,g+d)=D(f,g)D(f,d)\). In one digit, \[
+           p^{-1}\sum_b\zeta_p^{-ib}\zeta_p^{bh}=[i=h].
+\] Tensoring proves inversion on \(G\) over \(R_p\). Thus for each shift \(d\) we can produce \(x(g-d)\) simultaneously for all \(g\) by the following computation with the same wires. \[
+          x\ \longmapsto\ D x\
+          \longmapsto\ (D(f,d)(D x)_f)_f\
+          \longmapsto\ D^{-1}\operatorname{diag}(D(\cdot,d)) D x .
+\] The inverse uses a second copy of the forward circuit, output negation of the frequency index and scalar normalization \(p^{-j}\). Only the diagonal depends on \(d\). If the circuit has \(u\) gates, the workspace requires \(2u+s\) cells, including the diagonal. We use separate input and output cells. A unary operation can read one operand twice with a zero coefficient.
+
+\subsection{Four permutations suffice}
+
+Take \(k\) with \(sk\ge2u+s\). Each group \(g\in G\) has one input cell, one output cell and \(k\) working cells. Inject the workspace into these working cells in any order. Unused cells carry zero. A cell \(a\) has two vertices, a producer and a requester. Give it two operand addresses \(A_0(a), A_1(a)\), independent of the shift. Source and unused cells can be assigned arbitrary addresses. The graph has \(M=2s(k+2)\) vertices. Use these channels.
+
+\begin{itemize}
+\tightlist
+\item
+  Put the \(2(k+2)\) vertices of each group in one directed cycle.
+\item
+  Swap producer and requester in each cell.
+\item
+  For each operand position \(b\in\{0,1\}\), group the producer of cell \(a\) with all requesters of cells \(a'\) satisfying \(A_b(a')=a\). Cycle these vertices in any order, independently for each \(a\).
+\end{itemize}
+
+Each list of disjoint cycles is a permutation because every vertex belongs to exactly one of its cycles. For each operand position the producer circulates a computed scalar to all its consumers. Each requester forwards the corresponding operand to its producer over the swap. Both operands may use that edge. A high-fanout wire therefore needs one circulation per position, regardless of the number of consumers. There is no requirement of simultaneous delivery. A receiver can store a value until its other arguments arrive.
+
+\textbf{Example of reuse.} Suppose \(u,v\) read cell \(a\) in position zero, and \(w\) reads it in position one. One can use cycles \((P_a,R_u,R_v)\) and \((P_a,R_w)\) for its two fan channels. Here \(P\) denotes a producer and \(R\) a requester. Each requester forwards the value to its own producer.
+
+\section{5. Simultaneous demands and integer coordinates}
+
+\subsection{Counting the copies}
+
+Set \(h=k+2\) and index each group by the same \(2h\) local positions. For every triple \((d,i,l)\) consisting of a shift and two local positions, feed the vector \[
+               z(g)=x_{(g,i),(g+d,l)}
+\] to the shift computation. First circulate \(z(g)\) inside group \(g\) to make it available at the input cell. Follow the gate order just described. The output in group \(g+d\) is \(z(g)\), which can be circulated to local position \(l\). For each ordered pair there is exactly one choice of \(d,i,l\) and source group \(g\). This includes every requester, every producer and all unused locations. In particular the overhead from replicating a circuit does not leave a set of silent vertices in the all-pairs problem.
+
+For each triple reserve two scalar labels per channel and tail. These cover the two circulations on the group cycle, the two operands on the swap and either separate fan channel. The number of labels per channel and tail is \[
+            2s(2h)^2=4Mh.
+\] This estimate charges every operation that crosses a physical link. It also allows bidirectional use when a cycle has length two.
+
+\subsection{Denominators and repeated uses}
+
+Use the natural coordinates of \(R_2\) and the basis \(1,\omega\) of \(R_3\) over \(\mathbb Z[1/3]\). Let \(J=1\) or \(2\) be their count. Every scalar multiplication in \(R_p\) is a matrix of the form \(p^{-e}B\) with \(e\ge0\) and \(B\) integral. For example multiplication by \((a+b\omega)/3^e\) uses \[
+               B=\begin{pmatrix} a&-b\\b&a-b\end{pmatrix}.
+\]
+
+An integer implementation can deliver \(p^E x_{uv}\) for one common exponent \(E\) at a cost of at most \(J\) integers per earlier scalar. Process a causal schedule in order. Store a scalar of coordinate vector \(z\) as \(p^t z\) at a known level \(t\). Integer inputs start at level zero. Raise levels locally by multiplying by \(p\) as needed. Equalize levels before adding. Applying \(B\) at level \(t\) gives the required scaled product at level \(t+e\). Send the coordinates at a single chosen level and keep those integers at the receiver. A later use at a higher level needs only local multiplication. At the end take the maximum of the finitely many output levels and read the first coordinate.
+
+The Lean derivation assigns an extra level to each step and selects the least available level at each tail. Strong induction on level justifies that choice. Both descriptions give at most \(4MhJ\) integer labels per channel and tail.
+
+\section{6. Exact sizes and a common schedule}
+
+\subsection{Fitting both transforms}
+
+Choose the largest \(j\ge0\) such that \((4m+6)p^j\le n\). This exists since \(4m+6\le n\). For \(s=p^j\) take \[
+        h=\left\lfloor\frac{n}{2s}\right\rfloor,\quad k=h-2 .
+\] Then \(2m+3\le h<p(2m+3)\le w\). Hence \(sk\ge 2ms+s\ge2u+s\) as required in Section 4. The population \(M=2sh\) satisfies \(M\le n<2s(h+1)\le 2M\).
+
+Replace each old vertex by one or two vertices to get exactly \(n\). Choose one representative in each cluster. Retain all old channels on representatives, fixing the extra vertices. Cycle each cluster with one additional channel. Assign two positions to each cluster, repeating the single vertex when necessary.
+
+For each of the four choices of source and target positions, simulate the previous integer code on the corresponding subarray. Inside each cluster first forward all relevant inputs to the representative. At the end distribute the scaled outputs. For each choice of positions at most \(n\) additional labels suffice for gathering and \(n\) for distribution per tail. Even allocating every label on every channel gives \[
+           4(4MhJ+2n)\ \le\ 40nw .
+\] Every ordered pair is covered. Copies for repeated positions may be ignored. There are now five permutations per radix.
+
+\subsection{Combining the layers}
+
+Place the two independently constructed layers on the same \(n\) vertices. Relabeling their vertices does not change the demand array. The first layer delivers \(2^E x_{uv}\), the second \(3^F x_{uv}\). Fix integers \(a_2,a_3\) with \[
+                       a_2\,2^E+a_3\,3^F=1.
+\] The receiver takes this combination. On the combined graph there are ten channels and at most \(80nw\) labels. Section 3 gives maximum degree twenty and load at most \(1600nw\) in both directions together. In particular shared edges between layers incur the full sum of their charges.
+
+Each integer linear expression in the resulting schedule has an integer coefficient at each array entry. Its coefficients are its values on the single-entry basis arrays. The equality to the desired projection therefore holds coefficient by coefficient. Interpreting an integer as repeated addition and negation proves the same identities over every abelian group. Neither division by two nor division by three is requested of the message alphabet.
+
+\section{7. A simple cubic bipartite graph}
+
+Label the ten permutations cyclically by \(c\in\mathbb Z/10\mathbb Z\) and denote them by \(\pi_c\). Replace vertex \(v\) by a directed cycle with twenty positions \((v,c,b)\), where \(b\) is a bit. Successive steps are \[
+     (v,c,0)\ \longrightarrow\ (v,c,1)\
+     \longrightarrow\ (v,c+1,0).
+\] Add the perfect matching \[
+                   (v,c,0)\ \longleftrightarrow\
+                   (\pi_c(v),c+1,1).
+\] For a right endpoint \((u,h,1)\) the left endpoint is uniquely determined by \(c=h-1\) and \(v=\pi_c^{-1}(u)\). The matching sends a left port to an index different from either of its cycle neighbors, whose indices are \(c\) and \(c-1\). Even a fixed point of \(\pi_c\) gives a third distinct neighbor. All edges change the bit, so this is a cubic bipartite graph. The two channel permutations are the cycle step and the matching involution.
+
+\subsection{Simulation with twenty times as many terminals}
+
+Use one copy for each ordered pair \((i,l)\) of local positions. In this copy simulate the original schedule on the array with entries \[
+                         x_{(v,i),(u,l)} .
+\] Before starting, circulate the \(n\) inputs for the copy at each cycle. Maintain the invariant that each available old scalar can be formed at every position of its cycle. This holds initially. It is preserved under local combinations. For a transmission on old channel \(c\), send the scalar over its designated matching edge and circulate it throughout the receiving cycle. Thus the invariant holds by induction, and the intended target position receives its output. The \(400\) copies cover all pairs.
+
+If the old code had \(P\) labels per tail and channel, at each receiving cycle there is exactly one possible origin for each old channel. Thus \(10P\) labels suffice to circulate incoming packets in a copy. Use \(n\) more for the initial circulation. Including inactive labels we may use a common set of at most \[
+              400(10P+n)\le 320400nw
+\] labels on both channels, since \(P\le80nw\) and \(w\ge1\). The load is at most four times this number, or \(64080(20n)w\). This completes Theorem 2.
+
+In this construction the matching edges are physical links. The matching of \emph{requests} in Theorem 1 is chosen later and may join vertices far apart in the graph.
+
+\section{8. Fractional routing on the constructed graph}
+
+For each request \((s,t)\) let \(f^{st}_{uv}\ge0\) be its flow on the oriented edge \(uv\). A unit flow has outgoing minus incoming balance \([v=s]-[v=t]\) at \(v\). A feasible fractional routing has \[
+                  \sum_{(s,t)}(f^{st}_{uv}+f^{st}_{vu})\le c
+\] on every undirected edge. Diagonal requests have zero balance everywhere. No integrality, path choice or acyclicity restriction is imposed.
+
+\textbf{Lemma.} If a graph on \(N\) vertices has \(q\) permutation channels and \(2(2q+1)^r\le N\) for an integer \(r\ge0\), routing all pairs requires \(Nr\le4qc\).
+
+Indeed, the ball of radius \(i\) about any source has at most \((2q+1)^i\) vertices by induction, allowing a stay at each step. Let \(p(v)\) count how many of the balls of radii \(0,\ldots,r-1\) miss \(v\). It is zero at the source and changes by at most one across an edge. For a request to \(t\), multiplying the balance equations by this potential and summing gives \[
+            p(t)=\sum_{u,v} f^{st}_{uv}\big(p(v)-p(u)\big)
+                  \le\sum_{u,v}f^{st}_{uv}.
+\] For every radius at least half the targets are missed. Summing over all sources and targets gives \(N^2r/2\) as a lower bound on the total oriented flow. Bounding outgoing flow at each vertex by \(2qc\) proves the lemma.
+
+\subsection{A pairing of distinct terminals}
+
+For the cubic graph put \(k=N/2\) and fix any split into two lists of \(k\) vertices. Assume \(2\cdot5^r\le k\). Each source on the first list has average potential at least \(r/2\) on the second list. The \(k\) cyclic shifts pair the lists so that each ordered cross pair occurs once. One of these matchings has total potential at least \(kr/2\). Since the graph has two channels, \(kr/2\le4Nc\) gives \(r\le16c\).
+
+A code for this matching follows from two applications of the all-pairs schedule. Extend the matching to any permutation \(\pi\) on all vertices, and give unneeded sources zero inputs. For each source \(v\) let \(z_{vj}\) denote the \(j\)th symbol of its block of \(N\). The first exchange delivers \(z_{vj}\) to intermediary \(j\). There, put it in the outgoing slot for \(\pi(v)\). Since \(\pi\) is bijective the slots do not collide. The second exchange delivers the whole block at \(\pi(v)\), indexed by \(j\). The exchanges have identical instructions. Only the local rearrangement between them depends on \(\pi\).
+
+\section{9. The exponent and the circuit input}
+
+\subsection{The precise theorem used}
+
+We use OpenAI\textquotesingle s \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/build/kernel.tex}{fixed-prime-radix Fourier theorem} in \emph{The logarithmic exponent of finite Fourier transforms} (2026). Its \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/LinearAlgebra/FiniteFourier/PrimeKernelUniform.lean}{Lean statement} and \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/LinearAlgebra/FiniteFourier/PrimeBound.lean}{proof} give a uniform bound for a prime \(p\) and \(a>1/2\). For some \(B>0\) and every commutative ring \(R\) in which \(p\) is a unit, any \(z\in R\) with \(1+z+\cdots+z^{p-1}=0\) satisfies the gate bound \[
+        Bp^j(1+j)^a
+\] for the matrix with entries \(\prod_i z^{f_i g_i}\). All \(j\ge0\) are allowed. These ring hypotheses matter. A circuit over the complex numbers alone would not certify the denominator property in Section 5.
+
+The hypotheses hold for \((R_2,-1)\) and \((R_3,\omega)\). In Lean the latter is the quadratic algebra over \(\mathbb Z[1/3]\) specified by \(\omega^2=-1-\omega\). The upstream theorem counts a straight-line program with binary linear gates and scaled readouts. Name each gate by its register, accounting for the shift of old indices when appending a gate. Induction embeds the program in our model without changing its size. A zero readout may use any input with scalar zero. Linearity identifies a program\textquotesingle s action with its values on the standard basis.
+
+\subsection{Rounding and constants}
+
+For \(p^j\le n\) and \(\log n\ge1\), we have \(1+j\le3\log n\). Choose \(C\) at least \(3^a\) times both circuit constants and take \(m=\lceil C(\log n)^a\rceil\). Theorem 2 applies eventually because \((\log n)^a=o(n)\). Thus \(w=O_a((\log n)^a)\). Since \(N=n\) or \(20n\), the stated coding bound follows after changing the constant.
+
+For any integer \(x\ge42\) take the greatest \(r\) with \(2\cdot21^r\le x\). Then \(r\ge1\) and \[
+           \log x < \log 2+(r+1)\log 21 \le 41r .
+\] Use \(x=N\) in the all-pairs routing lemma, where \(q\le10\). For the matching use \(x=N/2\) and \(\log N\le 2\log(N/2)\). This proves both routing constants in Theorem 1.
+
+The lower bound of Wang and Wu is used in Section 2 and adapted in Sections 11 and 12. The proof of Theorem 1, including the circuit estimate just used, is independent of it.
+
+\section{10. Throughput and long cycles}
+
+We first relate a finite load bound to a streaming rate. We then give a subdivision argument and a construction for all sufficiently large orders.
+
+\subsection{A unit link per time step}
+
+Suppose a finite schedule has at most \(C\) transmissions per undirected edge, with \(C\) a positive integer. Give the uses of each edge distinct time residues modulo \(C\), across both directions. Choose an absolute time for each use, congruent to its residue and strictly after all its dependencies. This is possible in the finite schedule order. Start identical copies every \(C\) time steps. Distinct uses do not clash by their residues, and repetitions of a use are \(C\) steps apart. For \(b\) symbols per request and \(B\) copies the common rate is at least \(bB/(BC+T)\) for a fixed startup and completion allowance \(T\). Its limit is \(b/C\). Conversely a fractional routing at common rate \(R>0\) on unit edges rescales to unit requests at common capacity \(1/R\).
+
+Consequently the exponent in Theorem 1 applies to throughput ratios. Fix a finite nontrivial abelian alphabet. With \(a=1/2+\epsilon\) the ratio is at least a constant times \((\log N)^{1/2-\epsilon}\), for all pairs and for the distinct-terminal instance separately. Local storage and the time before the first block arrives may be large.
+
+\subsection{Leaf terminals and girth}
+
+\href{https://arxiv.org/pdf/2610.09367\#page=14}{Zhang, Li and Li, Corollary VII.3} already give a family of near-linear girth. We adapt their subdivision argument to estimate the throughput ratio here. For each sufficiently large even \(N\), use the cubic graph and matching from the next subsection. Subdivide each old edge into a path of the same even length \(\lambda\ge4\). For each old vertex choose any incident path and attach a new leaf to the first interior vertex on that path as seen from the old vertex. These attachment points are distinct, even for two choices of the same path. Move each terminal to its leaf. This gives a simple bipartite graph of maximum degree three with distinct leaf terminals.
+
+Fix \(0<\epsilon<1/2\) and put \(a=1/2+\epsilon/2\). Let \(L\) bound the load coefficient for that construction. The two exchanges serve \(N\) symbols per pair. Give each exchange \(\lceil L N (\log N)^a\rceil\) residues on every original edge, using the same residue for a message on all hops of its path. Give the leaf transfers another \(N\) residues. Each leaf transfer uses two links and no two terminals share such a link. Thus the period is
+\[
+  q=N+2\lceil L N(\log N)^a\rceil .
+\]
+Within one copy, order the hops of each message and respect the original dependencies. The preceding scheduling argument gives limiting rate \(N/q\), even though the startup allowance may grow with the subdivision length.
+
+For routing, orient each old edge from its smaller to its larger endpoint. Assign the last interior vertex to the larger endpoint and all the other interior vertices to the smaller. Each leaf belongs to its original vertex's cluster. Exactly one link crosses between the two clusters for each old edge. Summing flow balances inside a cluster cancels internal flows, so unit requests of capacity \(c\) on the new graph yield the old requests at the same capacity. Hence \(\log N\le 2952c\).
+
+There are \(M=2N+(3N/2)(\lambda-1)\) vertices. A cycle misses the leaves. Once it enters a subdivided edge it must follow the entire path, so the girth is at least \(\lambda\). Take \(\lambda\) to be the least even integer at least \(N^{\log\log N}\). For every \(\delta>0\) we eventually have \(M^{1-\delta}\le\lambda\) and \(\log M\le(2+\log\log N)\log N\). With \(b=1/2-\epsilon\), the inequality \(a+b<1\) implies \((\log N)^a(\log M)^b=O_\epsilon(\log N)\). A fractional routing of rate \(R>0\) on unit links gives \(c=1/R\). Combining the inequalities gives
+\[
+   R(\log M)^b\le C_\epsilon\,N/q .
+\]
+Only the leaves have demands in this corollary.
+
+\subsection{Every sufficiently large order}
+
+Write \(N=20q+2r+e\), where \(0\le r<10\) and \(e\in\{0,1\}\). Use the \(q\)-vertex code with ten permutation channels. At each vertex put one port for each channel. Give one vertex \(r\) additional idle ports. An active port goes along its channel to the same port of the destination. An idle port stays put. This defines a permutation \(\pi\) of the ports. Let \(\rho\) rotate each vertex's ports in cyclic order.
+
+For \(e=0\), replace each port \(u\) by vertices \((u,0),(u,1)\). Join \((u,0)\) to \((u,1)\) and \((u,1)\) to \((\rho u,0)\), forming a cycle inside each cluster. Add the perfect matching from \((u,0)\) to \((\rho\pi u,1)\). If \(\pi u\) lies in the original cluster it equals \(u\). In this case \(\rho u\) is different from both \(u\) and \(\rho^{-1}u\), since the cluster has at least three ports. Thus the graph is simple, cubic and bipartite. For \(e=1\), enlarge one cluster by a vertex and use a cycle through all its vertices. Keep the previous matching, leaving that extra vertex unmatched. Ignore any repeated edges. This gives maximum degree three.
+
+At most 39 labels per cluster suffice. Assign each local vertex its own label and repeat a seat for any unused labels. For each ordered pair of labels run the old exchange on the corresponding subarray. A channel transmission goes along the matching edge assigned to its port. Each cluster can distribute its inputs and the arriving symbols along the cycle. Both the number of subarrays and the cost of distributing a symbol inside a cluster are bounded by absolute constants. Consequently the same load order holds for every sufficiently large \(N\). The routing comparison uses only the degree bound. The distance argument of Section 9 gives \(\lfloor N/2\rfloor\) disjoint ordered pairs requiring unit-demand routing load at least \((\log N)/2952\). Indeed, with \(k=\lfloor N/2\rfloor\) and the radius \(r\) of Section 9 for \(k\), one has \(N\le3k\), \(kr/2\le4Nc\) and \(\log N\le3\log k\le123r\). The constant \(1312\) in Theorem 1 concerns the original construction.
+
+\section{11. A converse over every field}
+
+A causal linear protocol has a finite schedule chosen before its inputs arrive. Each scalar sent is a linear combination of the sender's inputs and strictly earlier arrivals. The same rule permits decoding at the end. Let \(w\) count scalar sends over all edges, in both directions. Local computations are free. We may inline self-copies in decreasing time order.
+
+\textbf{Proposition 3.} On any graph of maximum degree at most \(D\ge1\), transmitting \(b\ge1\) field symbols per ordered pair for \(N\ge4\) requires
+\[
+             w\ \ge\ \frac{N^2 b\sqrt{\log N}}{2^{116}\log(2D)} .
+\]
+This also holds for additive codes over a nontrivial finite abelian group. No parameter depends on the field or the block length.
+
+The proof adapts \href{https://hexagonmath.org/pdf/2612.02768v1\#page=10}{Wang and Wu, Sections 3.1--3.4}. We use a polynomial interpolation form of the delay argument, related to OpenAI's \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/LinearAlgebra/FiniteFourier/BatchedDelay.lean}{batched delay proof}. We include details because one state space must work simultaneously for all width coordinates, and the constants must survive changing the field.
+
+\subsection{From an exchange to a delayed Fourier transform}
+
+Extend scalars to an algebraic closure. Correctness on basis inputs is preserved. Choose \(a\) from \(N,N-1\) so that \(a\) is invertible. On the cyclic group of order \(a\) take a symmetric character table \(H\) as below. Restrict both axes of the array to \(a\) terminals, zeroing the other inputs. Exchange, apply \(H\) locally to each incoming column and exchange again. The resulting map on the \(a\) source blocks is \(H\otimes I_{ab}\).
+
+Write the state equations as \(z=Az+Ex\). Include the two sets of transmissions, the \(a^2b\) intermediate coordinates and the \(a^2b\) output coordinates. The state count \(\ell\) is at most \(2w+2a^2b\). Each transmission is assigned to its sending vertex. The intermediate and output coordinates are assigned to their computing vertices. A state reads only earlier local or neighboring states and its local inputs. Thus \(A^m=0\) for a suitable \(m\). Write
+\[
+    R(z)=\sum_{j=0}^{m-1}z^j A^j,\qquad T(z)=Q R(z)E,
+\]
+where \(Q\) selects the outputs. In particular \(T(1)=H\otimes I_{ab}\). Fix \(p\ge1\). If the source of coordinate \(i\) lies outside the radius-\(p\) ball of output \(s\), then \((QA^jE)_{si}=0\) for \(j<p\). Each ball has size at most \((D+1)^p\).
+
+For \(p\) distinct field elements \(v_u\), let \(V_{uj}=v_u^j\) for \(0\le j<p\). Consider the block diagonal transfer with entries \(T(v_u)_{si}\mathbf1_{u=v}\) at row \((s,u)\) and column \((i,v)\). For every distant pair \(s,i\), the finite geometric series gives
+\[
+     T(v_u)_{si}v_u^j
+       =v_u^p (QR(v_u)A^{p-j}E)_{si}.
+\]
+Multiplying by \(V^{-1}\) gives one factorization valid on all distant entries. The row factor is \(v_u^p(QR(v_u))_{s,*}\) and the column factor is
+\(\sum_{j=0}^{p-1}(A^{p-j}E)_{*,i}(V^{-1})_{jv}\).
+Their inner dimension is \(\ell\), independent of \(p\). Subtracting the product leaves support in the indicated balls. Prepend an identity matrix, putting it entirely in the residual. Group the coordinates by source and destination. There are at most \((D+1)^p+1\) occupied blocks per block row.
+
+Set \(v_u=1+t\alpha_u\) with distinct \(\alpha_u\). At every nonzero \(t\) this is a sum of rank at most \(\ell\) and the stated block sparsity. The entire transfer depends polynomially on \(t\), so its value at zero lies in the Zariski closure of these sums. Only the transfer is specialized. The individual factors containing \(V^{-1}\) may have poles. The limit is \([I\mid H]\otimes I_k\) with \(k=abp\).
+
+\subsection{A block obstruction uniform in the width}
+
+Put \(m_0=\log_2 a\). When \(\sqrt{m_0}\ge1000\), we claim that for a suitable symmetric character table \(H\) and every \(k\ge1\), the matrix \([I\mid H]\otimes I_k\) lies outside the closure of sums with
+\[
+    \text{rank}\le ak/2^{100},\qquad
+    \text{at most }2^{\sqrt{m_0}/8}\text{ occupied blocks per block row}.
+\]
+The two conditions apply to the first and second summands respectively. Blocks are \(k\) by \(k\). The three-leg tensor, midpoint estimate and cancellation of the width factor follow \href{https://hexagonmath.org/pdf/2612.02768v1\#page=14}{Wang and Wu, Section 3.4, equations (3.3)--(3.6)}. We give the calculation to track uniformity across fields.
+
+Use OpenAI's \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/LinearAlgebra/SpectralBooks/EveryField.lean\#L67-L70}{convex spectral plane theorem} over the algebraic closure. Pass to its homogeneous tangent plane. Set
+\[
+  L=\frac{16}{5\sqrt{m_0}},\quad
+  x=(0,0),\quad u=(-1/2,L/2),\quad v=(-1/2,-L/2),\quad
+  \Delta=\frac{L+\sqrt{1+L^2}}{2}.
+\]
+We use the following consequences of the spectral theory. The price of a diagonal label of size \(s\) on three sites is the semiperimeter times \(\log_2 s\). On two sites it is their distance times \(\log_2 s\). At \(x,u,v\) the price of a nonzero tensor is \(\Delta\log_2\Phi\), for a multiplicative spectral value \(\Phi\) which is monotone under local linear maps, subadditive and has Zariski-closed sublevel sets. Prices change by at most the distance moved times the logarithm of the dimension of the moved leg. These are the flat law, point representation and transport bound in the cited construction.
+
+For a matrix \(M\) with columns \((j,\beta)\), make a three-leg tensor whose entry at \(i,(j,\beta),j'\) is \(M_{i,(j,\beta)}\mathbf1_{j=j'}\). Write \(\Phi(M)\) for its value. In width one this is the list tensor. We invoke the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/LinearAlgebra/FiniteFourier/BatchedDetection.lean}{full-list estimate} of OpenAI with the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/LinearAlgebra/FiniteFourier/CharacterSaturation.lean}{rectangle formula for character tables}. The cyclic group is admissible because its order is invertible and the field is algebraically closed. A symmetric identification with its dual gives \(H^{\mathsf T}H\) supported on pairs \(j=-i\). The rectangle price is \(2\Delta m_0\). For rectangle semiperimeter \(R=1+L\) the estimate requires \(\Delta/R\le51/100\) and \(5R\le(2\Delta-R)m_0\). These follow from \(L\le0.0032\) and \((2\Delta-R)m_0=(256/25)/(\sqrt{1+L^2}+1)\). Thus \(\Phi([I\mid H])\ge1.81a\). These applications take place on the same plane.
+
+Let \(\lambda>0\) denote the value of a width-\(k\) identity on the first two sites. Tensoring the matrix with \(I_k\) multiplies its value by \(\lambda\), since the third leg copies only the block label. Thus the target has value at least \(1.81a\lambda\).
+
+For a single block row with \(s\) occupied blocks, start with a row of \(s\) ones tensored with \(I_k\). Acting separately on the second leg inside each block supplies arbitrary \(k\) by \(k\) blocks. The two-site label on \(u,v\) gives the upper bound \(s^{L/\Delta}\lambda\) for this row, with zero for an empty row. Since \(\Delta\ge1/2\), we have \(s^{L/\Delta}\le2^{4/5}<1.79\). Sum over the \(a\) rows.
+
+For a nonzero matrix of rank \(h\le ak/2^{100}\), factor through \(h\) coordinates. Move this intermediate leg to the midpoint \(y=(-1/4,L/4)\) of \(x,u\). Put
+\[
+   l=\|x-y\|=\|y-u\|=\frac{\sqrt{1+L^2}}4,\qquad
+   \tau=\frac{l+\sqrt{1+9L^2}/4+L}{2}.
+\]
+At \(y,u,v\) the right factor is obtainable from the three-site label of size \(2a\) and the two-site label of size \(k\) by a linear map on the first leg. Transport the \(h\)-dimensional leg back and apply the left factor. This gives
+\[
+ \Delta\log_2\Phi(M)
+  \le \tau(1+m_0)+l\log_2 k+l\log_2 h
+  \le \Delta(m_0-7)+2l\log_2 k .
+\]
+Indeed \(l\ge1/4\), \(\tau,\Delta\le1\), and
+\((\tau+l-\Delta)m_0\le L^2m_0\le11\), by the elementary bound \(\sqrt{1+t}\le1+t/2\) for \(t\ge0\).
+Since \(2l\log_2 k=\Delta\log_2\lambda\), the rank term costs at most \(a\lambda/128\). The zero matrix satisfies the same bound. Subadditivity gives at most \(1.80a\lambda\) on the sums and closedness preserves this upper bound, contradicting the target value.
+
+\subsection{Choosing the depth}
+
+Write \(Y=\sqrt{\log N}\), \(d=\log(2D)\). If \(Y\ge2^{112}d\), choose \(p=\lfloor Y/(64d)\rfloor\). Then \(p\ge2^{102}\), \(Y\le128dp\), and \(\sqrt{\log_2 a}\ge Y/2\). Since \(\log_2(D+1)\le2d\), the bound \((D+1)^p+1\le2^{\sqrt{\log_2 a}/8}\) follows. Applying the obstruction with \(k=abp\) gives
+\[
+     2w+2a^2b\ge\ell> a^2bp/2^{100},\qquad
+     w\ge a^2bp/2^{102}\ge N^2bY/(2^{111}d).
+\]
+If \(Y<2^{112}d\), choose two disjoint vertex sets of size \(\lfloor N/2\rfloor\) each. Vary only the inputs from the first to the second. By induction over sends, the second set recovers its outputs by linear combinations of the packets entering it. Thus \(w\ge\lfloor N/2\rfloor^2 b\ge N^2b/9\), which suffices.
+
+For a finite nontrivial abelian group choose a prime dividing its order. The subgroup killed by this prime is a nonzero vector space over the prime field and every endomorphism preserves it. Restriction and expansion in a basis multiply the block length and the send count by the same positive dimension. This proves the additive assertion.
+
+In a simple graph, a common edge capacity \(C\) gives \(2w\le NDC\) after inlining self-copies. This counts both directions together. For fixed \(D\ge3\), let \(F(N)\) denote either of the two infima of \(w/(N^2 b)\) and \(C/(Nb)\) over causal linear codes. At each \(N\) choose the graph of maximum degree at most \(D\), the field and the block length afresh. Proposition 3 and Section 10 put each infimum between \(c_D\sqrt{\log N}\) and \(C_{D,a}(\log N)^a\) for every fixed \(a>1/2\) and sufficiently large \(N\). Taking logarithms and then letting \(a\) decrease to \(1/2\) gives
+\[
+           \lim_{N\to\infty}\frac{\log F(N)}{\log\log N}=\frac12.
+\]
+The infimum exponent is unchanged along any unbounded subsequence. Attainment of the infimum is a separate question.
+
+\section{12. How many permutations can be cheap?}
+
+A graph can make a particular permutation trivial by joining partners. What happens when a different code is allowed for each permutation on a \emph{fixed} graph?
+
+For a permutation \(\pi\) each vertex \(i\) sends one block of \(b\) symbols to \(\pi(i)\). Define the cost as the total scalar transmissions divided by \(Nb\). Fix a common field. The schedule, coefficients and positive block length may depend on \(\pi\).
+
+\textbf{Theorem 4.} Fix \(D\ge3\) and \(0<\delta<1\). There is \(c_{D,\delta}>0\) such that, on every sufficiently large \(N\)-vertex graph of maximum degree \(D\), fewer than \(N^{\delta N}\) permutations admit a linear code of cost at most \(c_{D,\delta}\sqrt{\log N}\). The constant is uniform over the choice of the common field.
+
+In particular only \(\exp(o(N\log N))\) permutations can have cost at most \(f(N)\) for any \(f(N)=o(\sqrt{\log N})\). The graphs in Section 10 serve \emph{every} permutation at cost \(O_a((\log N)^a)\) for every fixed \(a>1/2\). Just use two exchanges, as in Section 8. This determines the optimal logarithmic exponent both for the worst permutation and for a uniform random permutation with probability tending to one. Costs here are per input symbol. Since there are at most \(DN/2\) edges, the corresponding lower bound also applies, up to a constant, to the maximum edge load divided by \(b\).
+
+\textbf{Proof.} Suppose a family \(\mathcal A\) of size at least \(N^{\delta N}\) has codes of cost at most \(L\). A nonnegative rational matrix \(P\) of demands means that for some common positive integer scale \(B\) we send \(BP_{ij}\) independent symbols from \(i\) to \(j\). We measure the cost by dividing total transmissions by \(NB\). Repetition clears all denominators and aligns any finite collection of block lengths. Symbols can be suppressed by setting inputs to zero.
+
+Take \(\pi\) uniform on \(\mathcal A\), and put \(P_{ij}=\Pr[\pi(i)=j]\). This doubly stochastic demand costs at most \(L\) by running the codes with equal weight. Entropy subadditivity gives
+\[
+        \sum_{i,j}P_{ij}\log(1/P_{ij})\ \ge\ \log|\mathcal A|
+                       \ \ge\ \delta N\log N ,
+\]
+with zero terms omitted.
+
+\textbf{Extracting small entries.} Call an entry light if it is at most \(N^{-\delta/2}\). Heavy entries contribute at most \((\delta/2)N\log N\). In each row, light entries of mass \(s\) contribute at most \(s\log N+s\log(1/s)\le s\log N+1\) by concavity. Hence light mass is at least \(\delta N/3\) for large \(N\). Discard heavy entries. Repeatedly discard any remaining row or column of mass less than \(\delta/12\), losing at most \(\delta N/6\) in all. The surviving matrix has mass \(\mu N\) with \(\delta/6\le\mu\le1\), and each remaining row and column has mass between \(\delta/12\) and one.
+
+\textbf{Balancing the demands.} Split the total mass into \(N\) equal intervals of length \(\mu\), first ordering the entries by row. This assigns each piece a new source. Independently do the same by column to assign a new destination. Within each entry use a common refinement of the two splittings. A new source touches at most \(2+12/\delta\) old sources, since all but the two ends are full rows. Each old source touches at most \(2+1/\mu\) new sources. The same bounds hold for destinations.
+
+Add direct edges between corresponding old and new vertices, ignoring loops and merging duplicates. The maximum degree increases by \(O_\delta(1)\). Send pieces to their old sources, run the retained part of the original demand, and deliver pieces from their old destinations. Each of the two added stages costs at most \(\mu\). Rescale by \(1/\mu\). The resulting doubly stochastic matrix \(Q\) costs \(O_\delta(L+1)\). Each entry is at most \(C_\delta N^{-\delta/2}\), since it draws from a bounded number of old rows and columns. Everything remains rational, as \(\mu\) is the surviving rational mass divided by \(N\).
+
+\textbf{Mixing by relabeling.} Write \(J\) for the matrix with entries \(1/N\). For doubly stochastic \(X,Q\) and a uniform permutation matrix \(R\),
+\[
+ \mathbb E\|XRQ-J\|_F^2
+     =\frac{\|X-J\|_F^2\|Q-J\|_F^2}{N-1}.
+\]
+Indeed \(XRQ-J=(X-J)R(Q-J)\), and the average of
+\(R(Q-J)(Q-J)^{\mathsf T}R^{\mathsf T}\) has equal diagonal entries, equal off-diagonal entries and zero row sums. Its trace determines it as \(\|Q-J\|_F^2(I-J)/(N-1)\).
+
+Since \(\|Q-J\|_F^2\le\sum Q_{ij}^2\le C_\delta N^{1-\delta/2}\), for \(h\) copies of \(Q\) interleaved with independent uniform permutations the expected squared distance from \(J\) is at most
+\[
+              (N-1)\big(2C_\delta N^{-\delta/2}\big)^h.
+\]
+Fix an integer \(h>6/\delta\). For sufficiently large \(N\) this is less than \(1/(4N^2)\). Some deterministic choice therefore gives a product all of whose entries exceed \(1/(2N)\).
+
+\textbf{Realizing the product.} Add edges implementing the \(h-1\) chosen permutations, increasing degree by at most \(2(h-1)\). The product really is a demand matrix we can transmit. Assign to every possible path the product of its successive transition weights, starting with one unit at each source. At every stage there is one unit at each vertex by the column sums, so the total assigned to each directed pair in that stage is exactly the indicated entry. Clearing denominators turns these into integer counts. Locally reindex the pieces between stages according to their paths. Each permutation stage then costs at most one. This realizes the product on a graph of degree \(D+O_\delta(1)\) at cost \(O_\delta(L+1)\).
+
+Take \(B\) to be a common multiple of \(2N\), the path and stage denominators, and all required block lengths for the stage implementations. Retain \(B/(2N)\) symbols per ordered pair. Run twice with independent inputs at the same normalization \(B\), giving \(b=B/N\) symbols per pair at cost \(O_\delta(L+1)\). Now \(NB=N^2 b\). Proposition 3 forces \(L+1\gtrsim_{D,\delta}\sqrt{\log N}\). Absorb the additive constant for large \(N\), proving Theorem 4.
+
+\textbf{Changing fields.} One may choose the field after seeing the permutation, provided its characteristic \(p\) is fixed in advance. Indeed two such fields admit embeddings into a third field of that characteristic. Take their tensor product over the prime field and quotient by a maximal ideal. The tensor product is nonzero since each factor is a nonzero vector space. The two unital maps from fields into the quotient are injective. Iterate for the finitely many relevant codes and transfer each local coefficient. Testing on basis inputs proves that each decoder remains correct. The additive reduction of Section 11 gives the same count for the union over finite abelian groups with orders divisible by a common prime.
+
+\textbf{A probability bound with a choice of alphabets.} Fix \(0<\epsilon<1\) and put \(t=\epsilon/3\). Before a uniform random permutation is drawn, specify a set \(S\) of at most \(N^{tN}\) possible characteristics. The set may include zero. One may then choose the characteristic from \(S\), the field, the block length and the code after seeing the permutation. For some \(c=c(D,\epsilon)>0\) and all sufficiently large \(N\),
+\[
+    \Pr\{\text{some such code costs at most }c\sqrt{\log N}\}
+       \ \le\ N^{-(1-\epsilon)N}.
+\]
+Indeed, Theorem 4 applied with \(\delta=t\) bounds the number of successful permutations by \(N^{2tN}\) after the union bound. Since \(N^N/N!\le e^N\le N^{tN}\) for large \(N\), division by \(N!\) gives the estimate. In particular, the same probability bound holds when one may choose any nontrivial finite abelian alphabet of order at most \(N^{tN}\) and use arbitrary additive operations. Each such alphabet reduces to a prime field of characteristic at most \(N^{tN}\). We do not know the corresponding conclusion for the union over all characteristics with no restriction on their number.
+
+\textbf{Serving a quota.} Allow at most \(M_N\ge1\) characteristics and require success on at least \(Q_N\) permutations. Minimize the cost threshold over graphs of maximum degree at most \(D\), the list of characteristics and all choices of codes. Let \(F(N)\) be this infimum. If \(M_N N^{\delta N}\le Q_N\le N!\) eventually for some fixed \(0<\delta<1\), then \(\log F(N)/\log\log N\to1/2\). Indeed Theorem 4 with \(\delta/2\) and a union bound give fewer than \(Q_N\) successes at a small constant times \(\sqrt{\log N}\). The construction serves all permutations in characteristic zero. With one characteristic this includes the median and the worst case.
+
+\textbf{Balanced demands.} The upper bound on the same graph holds for every rational nonnegative traffic matrix \(X\) whose row and column sums are at most one. If \(r,c\) are the two deficit vectors, add \(rc^{\mathsf T}/\sum_i r_i\) when their common total is positive. The result is doubly stochastic. A rational Birkhoff decomposition followed by clearing denominators gives a list of \(m\) permutations, repeating entries as necessary. Increase the common denominator so that \(mX\) has integral entries. Running the two-exchange protocol once per permutation supplies at least \(mN X_{ij}\) positions per pair. Place the required symbols injectively in those positions and pad with zeros. The denominator is \(mN\), so the normalized maximum load is unchanged. The uniform matrix supplies the matching lower exponent for this class.
+
+\clearpage\section{Verification and scope}
+
+The \href{https://github.com/joshnunley/fourier-unicast/tree/v0.2.0/version2}{Lean 4.34.1 proofs} cover every sufficiently large order, rational traffic and periodic execution. For the leaf construction, \texttt{ShiftNet.Long.high\_girth} checks girth, payloads, timing and the fractional routing comparison. The \href{https://github.com/joshnunley/fourier-unicast/blob/v0.2.0/extensions/native/EveryField.lean}{final module} applies the \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/LinearAlgebra/SpectralBooks/EveryField.lean\#L67-L70}{spectral plane theorem} directly in \texttt{ShiftNet.full\_result} and \texttt{ShiftNet.permutation\_quotas}. We used cached Mathlib libraries and grouped 7,496 imported files into 406 units with documented compatibility edits. A fresh import reported only propositional extensionality, choice and quotient soundness.
+
+The table describes the \href{https://github.com/joshnunley/fourier-unicast/tree/v0.1.0}{original construction} and its \href{https://github.com/joshnunley/fourier-unicast/blob/v0.1.0/lean/Main.lean}{main theorem}. See the \href{https://github.com/joshnunley/fourier-unicast/blob/v0.1.0/VERIFY.md}{original verification guide} for details.
+
+{\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1850}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.8150}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Part
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Formal statement or construction
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Semantics & \href{https://github.com/joshnunley/fourier-unicast/blob/v0.1.0/lean/Schedule.lean}{Schedule} gives one time or no time for each transmission, a local integer expression at that time and decoders correct for all abelian groups. \\
+Finite step & \href{https://github.com/joshnunley/fourier-unicast/blob/v0.1.0/lean/Reduction.lean}{Reduction} and \href{https://github.com/joshnunley/fourier-unicast/blob/v0.1.0/lean/Regular.lean}{Regular} state Theorem 2. \href{https://github.com/joshnunley/fourier-unicast/blob/v0.1.0/lean/Clear.lean}{Clear} handles the level of a reused message. \\
+Comparison & \href{https://github.com/joshnunley/fourier-unicast/blob/v0.1.0/lean/Exponent.lean}{Advantage} includes the shared capacity bound and every fractional flow. \href{https://github.com/joshnunley/fourier-unicast/blob/v0.1.0/lean/Partners.lean}{Partners} adds a matching, its block exchange and the lower bound for routing. \\
+Dependency & \href{https://github.com/joshnunley/fourier-unicast/blob/v0.1.0/lean/Programs.lean}{Programs} imports upstream straight-line programs at the same gate count. \href{https://github.com/joshnunley/fourier-unicast/blob/v0.1.0/lean/Main.lean}{Main} applies the two ring specializations and removes the circuit hypotheses. \\
+\end{longtable}
+}
+
+The \href{https://github.com/joshnunley/fourier-unicast/blob/v0.1.0/scripts/examples.py}{independent example} uses dense transforms of sizes four and three. The unnormalized inverses produce \(4x\) and \(3x\). Their difference recovers \(x\) over the integers. This example illustrates the mechanism. The speedup requires large transforms.
+
+\subsection{Remaining questions}
+
+The exponent for the largest possible multiple-unicast advantage is still undetermined by this result. The general flow-cut upper bound is logarithmic. The lower bound on linear all-pairs communication alone does not rule out larger advantages for other traffic or nonlinear codes. Even for all pairs on a cubic graph one can ask whether a common load of \(O(N\sqrt{\log N})\) is attainable.
+
+\subsection{Sources}
+\small
+\begin{itemize}
+\tightlist
+\item
+  P. Afshani, C. B. Freksen, L. Kamma and K. G. Larsen. \href{https://doi.org/10.4230/LIPIcs.ICALP.2019.10}{Lower Bounds for Multiplication via Network Coding}. ICALP 2019.
+\item
+  M. Braverman and Z. He. \href{https://arxiv.org/pdf/2610.10108\#page=2}{The Multiple Unicast Conjecture is False}. Preprint, 2026.
+\item
+  X. Zhang, B. Li and Z. Li. \href{https://arxiv.org/pdf/2610.09367}{Network Coding Can Beat Routing in Undirected Multiple-Unicast Networks}. Preprint, 2026.
+\item
+  C. Poole. \href{https://github.com/chris1234555/ncc-certificate}{A Lean certificate that the Li--Li network coding conjecture is false}. 2026.
+\item
+  ChatGPT 6.3 Astra. \href{https://github.com/breadslightlystale/network-coding-gap/releases/tag/v0.1}{Near-logarithmic coding advantage with binary messages}. AI draft, v0.1, 2026.
+\item
+  OpenAI. \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/paper.pdf}{The logarithmic exponent of finite Fourier transforms}. Preprint, 2026.
+\item
+  H. Wang and P. Wu. \href{https://hexagonmath.org/pdf/2612.02768v1}{The Nonexistence of Hadamard Expanders}. Preprint, 2026.
+\item
+  M. Zhou. \href{https://hexagonmath.org/2612.04206v1}{Sub-\(N\log N\) Oblivious Sorting and Permutation: Breaking the Balls-and-Bins Lower Bound}. Preprint, 2026.
+\item
+  S. Liu, Z. Li and B. Li. \href{https://hexagonmath.org/2612.03864v1}{A Transcript Inequality and a Contraction Bound for Undirected Multiple-Unicast Networks}. Preprint, 2026.
+\item
+  S. Liu, Z. Li and B. Li. \href{https://hexagonmath.org/2612.04200v1}{A Graph Minor Characterization of Coding Advantage in Undirected Multiple-Unicast Networks}. Preprint, 2026.
+\end{itemize}
+\end{document}

@@ -1,0 +1,13 @@
+pack/Proof007.lean:2307:7: warning: `eval.match_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+pack/Proof013701.lean:4404:51: warning: This simp argument is unused:
+  Nat.succ_lt_succ_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inputCut, outputCut, Fin.tail]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+pack/Proof013.lean:3793:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`

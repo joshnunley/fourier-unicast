@@ -1,0 +1,5 @@
+'OAI.LinearAlgebra.SpectralBooks.matrix_spectral_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Orders.delivery_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.Long.high_girth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.full_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShiftNet.permutation_quotas' depends on axioms: [propext, Classical.choice, Quot.sound]

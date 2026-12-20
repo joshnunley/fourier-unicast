@@ -1,4 +1,6 @@
-# Checking the proof
+# Checking the original v0.1.0 proof
+
+For the expanded preprint, see the [Lean 4.34.1 verification guide](version2/README.md).
 
 [Main.lean](lean/Main.lean) ends with `ShiftNet.all_pairs_exponent`. The only numerical hypothesis is that the exponent is larger than one half. In the first conclusion the vertex count is $n$. In the second it is $20n$ by [population_size](lean/Regular.lean). The external lower bound of Wang and Wu is used only for comparison in Section 2 of the paper. The throughput and subdivision arguments in Section 10 are also outside Lean.
 
